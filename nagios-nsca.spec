@@ -8,22 +8,21 @@
 Summary:	NSCA daemon for Nagios
 Summary(pl.UTF-8):	Demon NSCA dla Nagiosa
 Name:		nagios-nsca
-Version:	2.9.1
-Release:	5
+Version:	2.10.3
+Release:	1
 License:	GPL v2+
 Group:		Networking
-Source0:	http://downloads.sourceforge.net/nagios/nsca-%{version}.tar.gz
-# Source0-md5:	3fe2576a8cc5b252110a93f4c8d978c6
+Source0:	https://github.com/NagiosEnterprises/nsca/releases/download/nsca-%{version}/nsca-%{version}.tar.gz
+# Source0-md5:	25048d91910a45213c0f0ea5a8da11c9
 Source1:	%{name}.init
 Source2:	%{name}.submit
 Source3:	nsca-command.cfg
 Patch0:		%{name}-groups.patch
 Patch1:		%{name}-config.patch
-Patch2:		nsca-2.9-fix_open_missing_arg.patch
-Patch3:		missing-respect-debug.patch
-URL:		http://exchange.nagios.org/directory/Addons/Passive-Checks/NSCA--2D-Nagios-Service-Check-Acceptor/details
+URL:		https://github.com/NagiosEnterprises/nsca
 BuildRequires:	autoconf
 BuildRequires:	libltdl-devel
+BuildRequires:	libwrap-devel
 %{?with_mcrypt:BuildRequires:	libmcrypt-devel}
 BuildRequires:	rpmbuild(macros) >= 1.553
 Requires(post,preun):	/sbin/chkconfig
@@ -78,8 +77,6 @@ do centralnej maszyny, na której działa Nagios.
 %undos -f c
 %patch -P0 -p1
 %patch -P1 -p1
-%patch -P2 -p1
-%patch -P3 -p1
 
 %build
 %{__autoconf}
@@ -118,7 +115,7 @@ fi
 
 %files
 %defattr(644,root,root,755)
-%doc Changelog README SECURITY
+%doc CHANGELOG.md README.md SECURITY.md
 %attr(640,root,nagios) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/nsca.cfg
 %attr(755,root,root) %{_sbindir}/nsca
 %attr(754,root,root) /etc/rc.d/init.d/nagios-nsca

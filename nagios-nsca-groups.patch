@@ -1,11 +1,11 @@
---- a/configure.in
-+++ b/configure.in
-@@ -104,7 +104,7 @@
+--- a/configure.ac
++++ b/configure.ac
+@@ -105,7 +105,7 @@
  	AC_DEFINE(HAVE_LIBWRAP,[1],[Have the TCP wrappers library])
  	])
  AC_SUBST(LIBWRAPLIBS)
--AC_CHECK_FUNCS(strdup strstr strtoul)
-+AC_CHECK_FUNCS(strdup strstr strtoul initgroups)
+-AC_CHECK_FUNCS(strdup strstr strtoul sigaction)
++AC_CHECK_FUNCS(strdup strstr strtoul sigaction initgroups)
  
- dnl Define sig_atomic_t to int if it's not available.
- AC_CHECK_TYPE([sig_atomic_t],[],[
+ dnl we require modern address resolution functions.
+ AC_CHECK_FUNCS([getnameinfo getaddrinfo], ,
